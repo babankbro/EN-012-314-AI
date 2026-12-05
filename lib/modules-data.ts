@@ -13,7 +13,7 @@ export interface ModuleData {
   color: string;
 }
 
-// 10 บทเรียน จับคู่กับแผนการสอนรายสัปดาห์ใน มคอ.3 (สัปดาห์ 1–13)
+// 11 บทเรียน จับคู่กับแผนการสอนรายสัปดาห์ใน มคอ.3 (สัปดาห์ 1–13) และบทที่ 10 ต่อยอดในสัปดาห์ 14
 export const modules: ModuleData[] = [
   {
     id: "00",
@@ -165,6 +165,21 @@ export const modules: ModuleData[] = [
     icon: "Gamepad2",
     color: "rose",
   },
+  {
+    id: "10",
+    week: "14",
+    titleTh: "AI Agent และการวางแผน",
+    titleEn: "AI Agents & Planning",
+    description:
+      "การวางแผนด้วย A*, STRIPS, Expected Utility และ Value Iteration ต่อยอดสู่ LLM Agent ที่ใช้วงจร ReAct, Tool Use, Memory, Multi-Agent พร้อมการประเมินความน่าเชื่อถือและความปลอดภัย",
+    clo: "CLO4",
+    llos: ["LLO4-3"],
+    topics: ["Planning vs RL", "A* & Heuristic", "STRIPS / PDDL", "Expected Utility & Value Iteration", "ReAct & Tool Use", "Memory / Multi-Agent", "Reliability & Safety"],
+    labTitle: "วางแผนและสร้าง Agent Loop ด้วย Python",
+    reviewSheet: "review_sheet_10.html",
+    icon: "Bot",
+    color: "cyan",
+  },
 ];
 
 export function getModuleById(id: string): ModuleData | undefined {
@@ -182,4 +197,5 @@ export const colorMap: Record<string, { bg: string; text: string; border: string
   indigo: { bg: "bg-indigo-50 dark:bg-indigo-900/20", text: "text-indigo-700 dark:text-indigo-300", border: "border-indigo-200 dark:border-indigo-800", accent: "from-indigo-500 to-blue-500" },
   orange: { bg: "bg-orange-50 dark:bg-orange-900/20", text: "text-orange-700 dark:text-orange-300", border: "border-orange-200 dark:border-orange-800", accent: "from-orange-500 to-amber-500" },
   rose: { bg: "bg-rose-50 dark:bg-rose-900/20", text: "text-rose-700 dark:text-rose-300", border: "border-rose-200 dark:border-rose-800", accent: "from-rose-500 to-pink-500" },
+  cyan: { bg: "bg-cyan-50 dark:bg-cyan-900/20", text: "text-cyan-700 dark:text-cyan-300", border: "border-cyan-200 dark:border-cyan-800", accent: "from-cyan-500 to-sky-500" },
 };

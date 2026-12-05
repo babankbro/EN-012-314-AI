@@ -2,7 +2,7 @@
 
 > EN-012-314 Artificial Intelligence — Next.js e-Learning Site
 
-เว็บไซต์สื่อการสอนออนไลน์ของรายวิชา EN-012-314 ปัญญาประดิษฐ์ 10 บทเรียน (AI Hierarchy และ Machine Learning)
+เว็บไซต์สื่อการสอนออนไลน์ของรายวิชา EN-012-314 ปัญญาประดิษฐ์ 11 บทเรียน (AI Hierarchy, Machine Learning และ AI Agent)
 พร้อมใบงาน (ดาวน์โหลดเป็น Jupyter Notebook ไปเปิดใน Google Colab ได้) แบบทบทวน 1 หน้า A4 และแบบทดสอบออนไลน์พร้อมเฉลย
 เนื้อหาเรียบเรียงจากคลังความรู้ `02 Machine Learning/Machine Learning Vault` และจัดลำดับตามแผนการสอนใน มคอ.3
 
@@ -20,6 +20,7 @@
 | 07 | 10 | CNN และการจำแนกภาพ | CLO3 | งานปฏิบัติ 3 |
 | 08 | 12 | การประมวลผลและทำความเข้าใจภาษาธรรมชาติ | CLO4 | แบบฝึกหัด 7 |
 | 09 | 13 | Reinforcement Learning และ Game Playing | CLO4 | แบบฝึกหัด 8 |
+| 10 | 14 | AI Agent และการวางแผน | CLO4 | แบบฝึกหัดเสริม |
 
 ## วิธีใช้งาน
 
@@ -48,7 +49,7 @@ e-learning/
 ├── components/                 ← Header, Sidebar, MarkdownContent, Mermaid, ExamClient ฯลฯ
 ├── lib/
 │   ├── course.ts               ← ข้อมูลรายวิชา
-│   ├── modules-data.ts         ← ข้อมูล 10 บท (สัปดาห์, CLO/LLO, หัวข้อ)
+│   ├── modules-data.ts         ← ข้อมูล 11 บท (สัปดาห์, CLO/LLO, หัวข้อ)
 │   └── content.ts              ← อ่าน markdown / exam JSON
 ├── content/
 │   ├── modules/module-XX.md    ← เนื้อหาบทเรียน

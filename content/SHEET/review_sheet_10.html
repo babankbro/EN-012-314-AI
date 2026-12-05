@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Review Sheet 10 - AI Agent และการวางแผน</title>
+<link rel="stylesheet" href="sheet.css">
+</head>
+<body>
+<div class="toolbar"><button onclick="window.print()">🖨️ พิมพ์ / บันทึก PDF</button></div>
+<div class="page">
+
+  <div class="sheet-header">
+    <div>
+      <div class="title">🧠 Review Sheet บทที่ 10 — AI Agent และการวางแผน</div>
+      <div class="sub">EN-012-314 Artificial Intelligence · Machine Learning · AI Agents &amp; Planning</div>
+    </div>
+    <div class="meta">
+      สัปดาห์ที่ 14 · CLO4 (LLO4-3)<br>
+      Lab 10: วางแผนและสร้าง Agent Loop ด้วย Python
+    </div>
+  </div>
+
+  <div class="columns">
+    <!-- ===== LEFT COLUMN ===== -->
+    <div class="col">
+      <div class="section">
+        <div class="section-header"><span class="icon">🧭</span> 1. เรียนรู้ (RL) กับ วางแผน (Planning)</div>
+        <div class="section-body">
+          <p><b>Planning</b> = ใช้ <span class="accent">แบบจำลองของโลก</span> ค้นหาลำดับ action <b>ก่อนลงมือทำ</b> · RL (บทที่ 9) = ลองผิดลองถูกโดยไม่รู้กฎ (model-free)</p>
+          <table>
+            <tr><th></th><th>RL agent</th><th>Planning agent</th><th>LLM agent</th></tr>
+            <tr><td>ตัดสินใจจาก</td><td>policy / Q-table</td><td>ค้นหาบน model</td><td>LLM + เครื่องมือ</td></tr>
+            <tr><td>ต้องรู้กฎ</td><td>ไม่ต้อง</td><td>ต้องรู้ T และ cost</td><td>รู้จากคำอธิบายเครื่องมือ</td></tr>
+            <tr><td>จุดอ่อน</td><td>ใช้ข้อมูลมาก</td><td>state space ระเบิด</td><td>ผลไม่แน่นอน ต้องตรวจ</td></tr>
+          </table>
+          <p class="note">ระบบจริงผสมกัน เช่น AlphaZero = MCTS (ค้นหา) + network ที่เรียนด้วย RL · MuZero = model-based RL</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header"><span class="icon">⭐</span> 2. A* Search</div>
+        <div class="section-body">
+          <div class="formula">f(n) = g(n) + h(n)</div>
+          <div class="def-row"><span class="def-key">g(n)</span><span class="def-val">ต้นทุนจริงจากจุดเริ่มถึง n</span></div>
+          <div class="def-row"><span class="def-key">h(n)</span><span class="def-val">ค่าประมาณต้นทุนจาก n ถึงเป้าหมาย (heuristic) เช่น ระยะ Manhattan |Δแถว| + |Δคอลัมน์|</span></div>
+          <div class="def-row"><span class="def-key">Admissible</span><span class="def-val">h(n) ≤ h*(n) ไม่ประเมินเกินจริง → ได้แผนต้นทุนต่ำสุด</span></div>
+          <div class="def-row"><span class="def-key">Consistent</span><span class="def-val">h(n) ≤ c(n,n') + h(n') → ใช้กับ graph search ได้</span></div>
+          <ul class="mini">
+            <li>h = 0 → <b>UCS</b> (ดีที่สุดแต่ขยายโหนดมาก) · ใช้ h อย่างเดียว → greedy (เร็วแต่ไม่รับประกัน)</li>
+            <li>คลังสินค้า 5×8: UCS ขยาย 31 โหนด, A* ขยาย <span class="accent">22</span> โหนด ต้นทุนเท่ากัน 15 ก้าว</li>
+            <li>weighted A* (w = 5): ขยาย 19 โหนด แต่ได้แผน 17 ก้าว (ไม่ดีที่สุด)</li>
+          </ul>
+          <p><b>ตัวอย่าง</b> S–A 2, S–B 5, A–B 2, A–C 5, B–G 4, C–G 2 · h: S 7, A 5, B 3, C 2</p>
+          <ol class="mini">
+            <li>ขยาย S → A (g 2, f 7), B (g 5, f 8)</li>
+            <li>ขยาย A → B ปรับเป็น (g 4, f 7), C (g 7, f 9)</li>
+            <li>ขยาย B → G (g 8, f 8) → ขยาย G: S→A→B→G ต้นทุน <span class="accent">8</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header"><span class="icon">📦</span> 3. STRIPS / PDDL</div>
+        <div class="section-body">
+          <p>State = เซตของ fact · Action = <b>Pre</b>condition, <b>Add</b> list, <b>Del</b>ete list · Goal = fact ที่ต้องจริง</p>
+          <div class="formula">ทำได้เมื่อ Pre ⊆ s · s' = (s − Del) ∪ Add · สำเร็จเมื่อ Goal ⊆ s</div>
+          <div class="code-block">pick(p1,store)
+  pre = {at(robot,store), at(p1,store), handempty}
+  add = {holding(p1)}
+  del = {at(p1,store), handempty}
+<span class="kw">def</span> <span class="fn">apply</span>(s, a): <span class="kw">return</span> frozenset((s - a.delete) | a.add)</div>
+          <ul class="mini">
+            <li>Forward search (BFS บน state) → แผนส่งพัสดุ 2 ชิ้น = 10 action จาก 80 state</li>
+            <li>ข้อจำกัด: fact n ตัว → ได้ถึง 2ⁿ state · โลกจริงไม่แน่นอน → ต้อง <b>replanning</b></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header"><span class="icon">🎲</span> 4. วางแผนภายใต้ความไม่แน่นอน</div>
+        <div class="section-body">
+          <div class="formula">EU(a) = Σ P(s'|a) U(s') · เลือก a* = argmaxₐ EU(a)</div>
+          <p>ทางลัด: 0.7(−2) + 0.3(−10) = <span class="accent">−4.4</span> · ทางอ้อม: −5 → เลือกทางลัด</p>
+          <div class="formula">Vₖ₊₁(s) = maxₐ Σₛ' T(s,a,s') [ R + γ Vₖ(s') ]</div>
+          <table>
+            <tr><th></th><th>Value iteration</th><th>Q-Learning</th></tr>
+            <tr><td>รู้ T, R</td><td>ต้องรู้</td><td>ไม่ต้อง</td></tr>
+            <tr><td>ลงมือเล่น</td><td>ไม่ต้อง (7 รอบคำนวณ)</td><td>500 episodes</td></tr>
+            <tr><td>Grid 4×4</td><td>V(start) = 0.427 ถูกทุก state</td><td>0.427 แต่บาง state ไม่ลู่เข้า</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== RIGHT COLUMN ===== -->
+    <div class="col">
+      <div class="section">
+        <div class="section-header"><span class="icon">🤖</span> 5. LLM Agent · ReAct · Tool Use</div>
+        <div class="section-body">
+          <div class="formula">Thought → Action (เรียกเครื่องมือ) → Observation → … → คำตอบ</div>
+          <div class="def-row"><span class="def-key">LLM</span><span class="def-val">คิดและเลือก action ถัดไป (ทำหน้าที่แทน policy)</span></div>
+          <div class="def-row"><span class="def-key">Tools</span><span class="def-val">ฟังก์ชันที่ <b>โปรแกรมเป็นผู้รัน</b> LLM แค่ขอเรียกแบบมีโครงสร้าง</span></div>
+          <div class="def-row"><span class="def-key">Memory</span><span class="def-val">ระยะสั้น = context window · ระยะยาว = ค้นคืนจากที่เก็บภายนอก</span></div>
+          <div class="def-row"><span class="def-key">Guardrails</span><span class="def-val">จำกัดสิทธิ์ จำนวนรอบ งบ และจุดที่มนุษย์ต้องยืนยัน</span></div>
+          <div class="code-block"><span class="kw">for</span> step <span class="kw">in</span> range(max_steps):          <span class="comment"># กันวนไม่จบ</span>
+    decision = llm(task, observations)   <span class="comment"># 1) LLM ตัดสินใจ</span>
+    <span class="kw">if</span> <span class="str">"final"</span> <span class="kw">in</span> decision: <span class="kw">return</span> decision[<span class="str">"final"</span>]
+    result = TOOLS[decision[<span class="str">"tool"</span>]](**decision[<span class="str">"args"</span>])
+    observations.append(result)          <span class="comment"># 2) ส่งผลกลับ</span></div>
+          <table>
+            <tr><th>รูปแบบ</th><th>วิธีทำงาน</th></tr>
+            <tr><td>ReAct</td><td>คิดและทำสลับกันทีละขั้น</td></tr>
+            <tr><td>Plan-and-Execute</td><td>เขียนแผนก่อน ทำตาม ปรับเมื่อผลไม่ตรง</td></tr>
+            <tr><td>Reflection</td><td>ตรวจผลงานตัวเองแล้วแก้</td></tr>
+          </table>
+          <p class="note">งานที่ลำดับตายตัว → เขียนเป็น <b>workflow</b> · ใช้ agent เมื่อกำหนดเส้นทางล่วงหน้าไม่ได้</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header"><span class="icon">🧠</span> 6. Memory และต้นทุน Context</div>
+        <div class="section-body">
+          <div class="formula">cos(a, b) = a·b / (‖a‖ ‖b‖)</div>
+          <p>ค้นคืนบันทึกที่ cosine สูงสุดมาใส่ context (RAG) · ไม่มีคำร่วมกัน → 0</p>
+          <div class="formula">input tokens รวม = nS + d·n(n−1)/2</div>
+          <p>S = 2,000, d = 500, n = 6 → 12,000 + 7,500 = <span class="accent">19,500</span> tokens (โตตาม n²)</p>
+          <p class="note">ลดได้ด้วย: สรุปประวัติ · เก็บผลใหญ่ไว้ในไฟล์ · ค้นคืนเฉพาะที่เกี่ยว · แบ่งให้ sub-agent</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header"><span class="icon">👥</span> 7. Multi-Agent</div>
+        <div class="section-body">
+          <table>
+            <tr><th>รูปแบบ</th><th>โครงสร้าง</th></tr>
+            <tr><td>Pipeline</td><td>ต่อกันเป็นลำดับ</td></tr>
+            <tr><td>Orchestrator–workers</td><td>ตัวกลางแตกงาน มอบหมาย รวมผล</td></tr>
+            <tr><td>Evaluator–optimizer</td><td>ตัวหนึ่งสร้าง อีกตัวตรวจ วนจนผ่าน</td></tr>
+          </table>
+          <p class="note">ไม่ได้ดีกว่าเสมอ: tokens เพิ่มหลายเท่า ข้อมูลหล่นหายระหว่างส่งต่อ</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header"><span class="icon">📏</span> 8. ความน่าเชื่อถือและความปลอดภัย</div>
+        <div class="section-body">
+          <div class="formula">P(สำเร็จ n ขั้น) = pⁿ · ลองใหม่ 1 ครั้ง: p' = 1 − (1 − p)²</div>
+          <p>0.9⁸ = <span class="accent">0.4305</span> · ลองใหม่ได้ → 0.99⁸ = <span class="accent">0.9227</span> · 0.95²⁰ = 0.358</p>
+          <table>
+            <tr><th>ความเสี่ยง</th><th>มาตรการ</th></tr>
+            <tr><td>Prompt injection</td><td>ผลจากเครื่องมือ = ข้อมูล ไม่ใช่คำสั่ง</td></tr>
+            <tr><td>สิทธิ์เกินจำเป็น</td><td>Least privilege</td></tr>
+            <tr><td>ย้อนกลับไม่ได้</td><td>Human-in-the-loop</td></tr>
+            <tr><td>วนไม่จบ</td><td>จำกัดรอบ เวลา งบประมาณ</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="section warn">
+        <div class="section-header"><span class="icon">⚠️</span> ข้อผิดพลาดที่พบบ่อย</div>
+        <div class="section-body">
+          <ul class="mini">
+            <li>สลับ g กับ h หรือเลือกโหนดจาก h อย่างเดียว (กลายเป็น greedy)</li>
+            <li>ลืมปรับ g ของโหนดเมื่อเจอทางที่ถูกกว่า (B ในตัวอย่าง: f 8 → 7)</li>
+            <li>ทำ STRIPS แล้วลืมลบ delete list หรือไม่ตรวจ precondition ก่อน</li>
+            <li>คิด EU โดยไม่ถ่วงน้ำหนักด้วยความน่าจะเป็น หรือความน่าจะเป็นรวมไม่ได้ 1</li>
+            <li>นับ tokens เป็น n × S โดยลืมประวัติที่สะสมทุกรอบ</li>
+            <li>นำข้อความจาก LLM ไป <code>eval</code> หรือรันโดยไม่ตรวจ</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header"><span class="icon">🧪</span> เชื่อมโยงกับ Lab 10</div>
+        <div class="section-body">
+          <table class="lab-table">
+            <tr><th>ข้อ</th><th>สิ่งที่ทำ</th></tr>
+            <tr><td>1–2</td><td>A* บนกราฟด้วยมือและโค้ด, UCS เทียบ A* บนตาราง</td></tr>
+            <tr><td>3–4</td><td>STRIPS Blocks World, EU และ value iteration (3×4)</td></tr>
+            <tr><td>5–7</td><td>agent loop + การอนุมัติ, pⁿ และ tokens, ออกแบบ agent</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">EN-012-314 ปัญญาประดิษฐ์ · ผศ.ดร. สรายุทธ กรวิรัตน์ · สาขาวิชาวิศวกรรมคอมพิวเตอร์ มหาวิทยาลัยกาฬสินธุ์ · ปีการศึกษา 2569</div>
+</div>
+</body>
+</html>

@@ -57,7 +57,7 @@ export default function HomePage() {
         </p>
         <p className="text-gray-600 dark:text-gray-400 leading-relaxed max-w-3xl">
           เรียนรู้ Machine Learning ตั้งแต่ภาพรวม การเตรียมข้อมูล Classification, Regression, Unsupervised Learning
-          ไปจนถึง Neural Networks, CNN, NLP และ Reinforcement Learning ด้วย Python, scikit-learn และ Keras
+          ไปจนถึง Neural Networks, CNN, NLP, Reinforcement Learning และ AI Agent ด้วย Python, scikit-learn และ Keras
           พร้อมใบงานที่รันบน Google Colab ได้ทันที
         </p>
       </div>

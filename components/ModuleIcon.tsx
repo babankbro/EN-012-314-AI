@@ -1,4 +1,5 @@
 import {
+  Bot,
   Boxes,
   BrainCircuit,
   Compass,
@@ -13,6 +14,7 @@ import {
 } from "lucide-react";
 
 const ICONS: Record<string, LucideIcon> = {
+  Bot,
   Boxes,
   BrainCircuit,
   Compass,
