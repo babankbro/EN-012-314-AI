@@ -688,7 +688,7 @@ gym.register_envs(ale_py)
 env = gym.make("BreakoutNoFrameskip-v4")
 env = AtariPreprocessing(env)                       # frame skip 4, ขาวดำ, ย่อเป็น 84×84
 env = FrameStackObservation(env, stack_size=4)      # observation shape = (4, 84, 84)
-num_actions = env.action_space.n                    # 4
+num_actions = int(env.action_space.n)               # 4 (แปลงจาก numpy int เป็น int ของ Python ให้ Keras)
 
 def create_q_model():
     return keras.Sequential([

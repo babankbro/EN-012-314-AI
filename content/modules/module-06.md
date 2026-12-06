@@ -597,6 +597,7 @@ from sklearn.neural_network import MLPClassifier
 
 X, y = fetch_openml("Fashion-MNIST", version=1, return_X_y=True, as_frame=False)
 X = X / 255.0                                  # scale pixel ให้อยู่ใน [0, 1]
+y = y.astype(int)                              # label จาก OpenML เป็นข้อความ '0'-'9' แปลงเป็นจำนวนเต็ม
 X_train, X_test = X[:60000], X[60000:]
 y_train, y_test = y[:60000], y[60000:]
 
