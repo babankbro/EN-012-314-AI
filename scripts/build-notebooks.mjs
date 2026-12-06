@@ -56,12 +56,18 @@ async function main() {
     const id = file.match(/\d+/)[0];
     const markdown = await readFile(path.join(LABS_DIR, file), "utf-8");
     const firstHeading = markdown.match(/^\|\s*ชื่อใบงาน\s*\|\s*(.+?)\s*\|/m)?.[1] ?? `ใบงานที่ ${id}`;
+    const cells = [markdownCell(HEADER(firstHeading)), ...splitCells(markdown)];
+    // ใบงานที่ใช้ Keras / TensorFlow / PyTorch ให้ Colab เปิดด้วย GPU T4 (รุ่นที่ใช้ได้ในแผนฟรี)
+    const needsGpu = cells.some(
+      (c) => c.cell_type === "code" && /^\s*(import|from)\s+(tensorflow|keras|torch)\b/m.test(c.source.join(""))
+    );
     const notebook = {
-      cells: [markdownCell(HEADER(firstHeading)), ...splitCells(markdown)],
+      cells,
       metadata: {
         kernelspec: { display_name: "Python 3", language: "python", name: "python3" },
         language_info: { name: "python" },
-        colab: { provenance: [] },
+        colab: needsGpu ? { provenance: [], gpuType: "T4" } : { provenance: [] },
+        ...(needsGpu ? { accelerator: "GPU" } : {}),
       },
       nbformat: 4,
       nbformat_minor: 5,
@@ -69,7 +75,7 @@ async function main() {
     const out = path.join(OUT_DIR, `lab-${id}.ipynb`);
     await writeFile(out, JSON.stringify(notebook, null, 1) + "\n", "utf-8");
     const codeCells = notebook.cells.filter((c) => c.cell_type === "code").length;
-    console.log(`lab-${id}.ipynb  (${notebook.cells.length} cells, ${codeCells} code)`);
+    console.log(`lab-${id}.ipynb  (${notebook.cells.length} cells, ${codeCells} code${needsGpu ? ", GPU T4" : ""})`);
   }
 }
 

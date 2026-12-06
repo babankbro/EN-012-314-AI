@@ -272,13 +272,18 @@ def build_module(mid, title_th):
             cells.append(code_cell(b.code))
 
         name = f"module-{mid}-part{p}.ipynb"
-        notebook = {"cells": cells, "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
-                                                 "language_info": {"name": "python"}, "colab": {"provenance": []}},
-                    "nbformat": 4, "nbformat_minor": 5}
+        # notebook ที่ใช้ Keras / TensorFlow / PyTorch ให้ Colab เปิดด้วย GPU T4 (รุ่นที่ใช้ได้ในแผนฟรี)
+        gpu = bool(modules & {"tensorflow", "keras", "torch"})
+        metadata = {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
+                    "language_info": {"name": "python"}, "colab": {"provenance": []}}
+        if gpu:
+            metadata["accelerator"] = "GPU"
+            metadata["colab"]["gpuType"] = "T4"
+        notebook = {"cells": cells, "metadata": metadata, "nbformat": 4, "nbformat_minor": 5}
         (OUT / name).write_text(json.dumps(notebook, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
         parts.append({"part": p, "file": name, "label": label, "sections": titles,
-                      "codeCells": sum(c["cell_type"] == "code" for c in cells)})
-        print(f"{name}: {label} | โค้ดของส่วนนี้ {end - start} บล็อก, จากหัวข้อก่อนหน้า {len(deps)} บล็อก ({mode})")
+                      "codeCells": sum(c["cell_type"] == "code" for c in cells), "gpu": gpu})
+        print(f"{name}: {label} | โค้ดของส่วนนี้ {end - start} บล็อก, จากหัวข้อก่อนหน้า {len(deps)} บล็อก ({mode}){' GPU T4' if gpu else ''}")
     return parts
 
 

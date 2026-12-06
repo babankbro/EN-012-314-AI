@@ -111,6 +111,11 @@ export default async function ModulePage({ params }: PageProps) {
                   <p className="text-sm font-semibold text-gray-900 dark:text-white">
                     ส่วนที่ {nb.part} · {nb.label}
                     <span className="ml-2 text-xs font-normal text-gray-500 dark:text-gray-400">{nb.codeCells} เซลล์โค้ด</span>
+                    {nb.gpu && (
+                      <span className="ml-2 inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300">
+                        GPU T4
+                      </span>
+                    )}
                   </p>
                   <p className="text-xs text-gray-500 dark:text-gray-400 truncate">{nb.sections.join(" · ")}</p>
                 </div>

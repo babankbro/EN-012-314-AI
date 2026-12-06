@@ -39,6 +39,7 @@ export interface ExampleNotebook {
   label: string;
   sections: string[];
   codeCells: number;
+  gpu?: boolean;
 }
 
 // notebook โค้ดตัวอย่างของบทเรียน (สร้างด้วย scripts/build_example_notebooks.py)

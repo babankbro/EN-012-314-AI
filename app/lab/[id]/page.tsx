@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { BookOpen, ClipboardCheck, Download, PenSquare } from "lucide-react";
+import { BookOpen, ClipboardCheck, Download, ExternalLink, PenSquare } from "lucide-react";
 import { modules, getModuleById } from "@/lib/modules-data";
 import { getLabContent } from "@/lib/content";
 import { course } from "@/lib/course";
@@ -63,6 +63,14 @@ export default async function LabPage({ params }: PageProps) {
         >
           <BookOpen className="w-4 h-4" /> เนื้อหาบท {mod.id}
         </Link>
+        <a
+          href={`https://colab.research.google.com/github/${course.githubRepo}/blob/${course.githubBranch}/content/notebooks/lab-${mod.id}.ipynb`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 px-3 py-2 text-sm font-semibold rounded-lg bg-amber-500 hover:bg-amber-600 text-white border border-amber-600 transition-colors shadow-sm"
+        >
+          <ExternalLink className="w-4 h-4" /> เปิดใบงานใน Colab
+        </a>
         <a
           href={`/api/content/notebooks/lab-${mod.id}.ipynb`}
           className="inline-flex items-center gap-2 px-3 py-2 text-sm font-semibold rounded-lg bg-green-600 dark:bg-green-700 text-white border border-green-700 dark:border-green-600 hover:bg-green-700 dark:hover:bg-green-600 transition-colors shadow-sm"
