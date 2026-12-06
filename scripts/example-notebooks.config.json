@@ -1,0 +1,25 @@
+{
+  "repo": "babankbro/EN-012-314-AI",
+  "site": "https://en-012-314-ai.vercel.app",
+  "fixtures": {
+    "my_digit.png": [
+      "# สร้างภาพตัวเลขตัวอย่าง my_digit.png (ถ้ายังไม่มี) — เปลี่ยนเป็นภาพลายมือของตนเองได้โดยอัปโหลดไฟล์ชื่อเดียวกัน",
+      "import os",
+      "from PIL import Image, ImageDraw",
+      "",
+      "if not os.path.exists(\"my_digit.png\"):",
+      "    canvas = Image.new(\"RGB\", (300, 400), \"white\")",
+      "    pen = ImageDraw.Draw(canvas)",
+      "    pen.line([(70, 90), (230, 90), (130, 320)], fill=\"black\", width=28)   # เลข 7 พื้นขาว หมึกดำ",
+      "    canvas.save(\"my_digit.png\")"
+    ]
+  },
+  "modules": {
+    "07": {
+      "skip_lines": [
+        561
+      ]
+    }
+  },
+  "_comment": "skip_lines = เลขบรรทัดของ ```python ใน module-XX.md ที่ไม่นำไปทำ notebook (โค้ดที่ต้องมีไฟล์ของผู้ใช้เองจึงรันทันทีไม่ได้)"
+}

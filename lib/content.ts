@@ -33,6 +33,25 @@ async function readMarkdown(subdir: string, filename: string, fallback: string) 
   }
 }
 
+export interface ExampleNotebook {
+  part: number;
+  file: string;
+  label: string;
+  sections: string[];
+  codeCells: number;
+}
+
+// notebook โค้ดตัวอย่างของบทเรียน (สร้างด้วย scripts/build_example_notebooks.py)
+export async function getExampleNotebooks(id: string): Promise<ExampleNotebook[]> {
+  try {
+    const raw = await readFile(path.join(CONTENT_DIR, "notebooks", "examples", "index.json"), "utf-8");
+    const index = JSON.parse(raw) as Record<string, ExampleNotebook[]>;
+    return index[id.padStart(2, "0")] ?? [];
+  } catch {
+    return [];
+  }
+}
+
 export function getModuleContent(id: string) {
   const num = id.padStart(2, "0");
   return readMarkdown("modules", `module-${num}.md`, `# ไม่พบเนื้อหาบทที่ ${id}`);

@@ -60,6 +60,7 @@ e-learning/
 │   └── datasets/               ← ไฟล์ CSV สำหรับใบงาน
 ├── public/images/mXX/          ← รูปประกอบจาก vault
 ├── scripts/build-notebooks.mjs ← แปลงใบงาน .md → .ipynb
+├── scripts/build_example_notebooks.py ← แยกโค้ดตัวอย่างในบทเรียนเป็น notebook 3–5 ไฟล์ต่อบท (python)
 ├── scripts/make_calc_figures.py ← สร้าง infographic public/images/calc/*.svg (python, ต้องมีฟอนต์ Prompt)
 └── CONTENT_GUIDE.md            ← คู่มือเขียน/แก้ไขเนื้อหา
 ```
@@ -68,6 +69,7 @@ e-learning/
 
 - **Docs-style Layout** — Sidebar + Content แบบเดียวกับเว็บรายวิชา EN-001-002
 - **Markdown + สูตรคณิตศาสตร์ (KaTeX) + แผนภาพ Mermaid** — แก้เนื้อหาได้ที่ `content/` โดยไม่ต้องแตะโค้ด
+- **โค้ดตัวอย่าง → Google Colab** — หน้าบทเรียนมีปุ่ม "เปิดใน Colab" ของ notebook โค้ดตัวอย่าง บทละ 3–5 ส่วนตามหัวข้อ (`content/notebooks/examples/` สร้างด้วย `python scripts/build_example_notebooks.py` แล้ว commit)
 - **ใบงาน → Notebook** — โค้ดในใบงานกลายเป็น code cell พร้อมเปิดใน Google Colab
 - **แบบทดสอบออนไลน์** — จับเวลา ตรวจอัตโนมัติ แสดงเฉลยพร้อมคำอธิบาย และพิมพ์ผลได้ (เกณฑ์ผ่าน 50% ตามเกณฑ์ CLO ใน มคอ.3)
 - **Review Sheet** — สรุป 1 หน้า A4 พิมพ์หรือบันทึกเป็น PDF ได้

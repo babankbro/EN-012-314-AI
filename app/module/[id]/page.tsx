@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { FileEdit, ClipboardCheck, PenSquare, CalendarDays, Target } from "lucide-react";
+import { FileEdit, ClipboardCheck, PenSquare, CalendarDays, Target, Download, ExternalLink, SquareTerminal } from "lucide-react";
 import { modules, getModuleById, colorMap } from "@/lib/modules-data";
-import { getModuleContent } from "@/lib/content";
+import { getModuleContent, getExampleNotebooks } from "@/lib/content";
 import { course } from "@/lib/course";
 import MarkdownContent from "@/components/MarkdownContent";
 import ModuleIcon from "@/components/ModuleIcon";
@@ -30,6 +30,8 @@ export default async function ModulePage({ params }: PageProps) {
   if (!mod) notFound();
 
   const markdown = await getModuleContent(params.id);
+  const notebooks = await getExampleNotebooks(params.id);
+  const colabBase = `https://colab.research.google.com/github/${course.githubRepo}/blob/${course.githubBranch}/content/notebooks/examples`;
   const colors = colorMap[mod.color] ?? colorMap.blue;
 
   return (
@@ -88,6 +90,50 @@ export default async function ModulePage({ params }: PageProps) {
           <PenSquare className="w-4 h-4" /> ทำแบบทดสอบ
         </Link>
       </div>
+
+      {notebooks.length > 0 && (
+        <section className="mb-8 rounded-xl border border-amber-200 dark:border-amber-800/60 bg-amber-50/60 dark:bg-amber-900/10 p-4">
+          <h2 className="flex items-center gap-2 text-sm font-bold text-gray-900 dark:text-white mb-1">
+            <SquareTerminal className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+            โค้ดตัวอย่างของบทนี้ — เปิดรันใน Google Colab
+          </h2>
+          <p className="text-xs text-gray-600 dark:text-gray-400 mb-3">
+            มีเฉพาะโค้ดตัวอย่างในเนื้อหา แบ่งเป็น {notebooks.length} ส่วนตามหัวข้อ แต่ละส่วนรันจากบนลงล่างได้ด้วยตัวเอง
+            (ต้องการบันทึกการแก้ไขให้เลือก File → Save a copy in Drive)
+          </p>
+          <ul className="space-y-2">
+            {notebooks.map((nb) => (
+              <li
+                key={nb.file}
+                className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 px-3 py-2"
+              >
+                <div className="min-w-0 flex-1 basis-56">
+                  <p className="text-sm font-semibold text-gray-900 dark:text-white">
+                    ส่วนที่ {nb.part} · {nb.label}
+                    <span className="ml-2 text-xs font-normal text-gray-500 dark:text-gray-400">{nb.codeCells} เซลล์โค้ด</span>
+                  </p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400 truncate">{nb.sections.join(" · ")}</p>
+                </div>
+                <a
+                  href={`${colabBase}/${nb.file}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-md bg-amber-500 hover:bg-amber-600 text-white transition-colors"
+                >
+                  <ExternalLink className="w-3.5 h-3.5" /> เปิดใน Colab
+                </a>
+                <a
+                  href={`/api/content/notebooks/examples/${nb.file}`}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
+                  aria-label={`ดาวน์โหลด ${nb.file}`}
+                >
+                  <Download className="w-3.5 h-3.5" /> .ipynb
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <div className="h-px bg-gray-200 dark:bg-gray-800 mb-8" />
 

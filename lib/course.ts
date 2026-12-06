@@ -8,6 +8,9 @@ export const course = {
   program: "สาขาวิชาวิศวกรรมคอมพิวเตอร์",
   faculty: "คณะวิศวกรรมศาสตร์และเทคโนโลยีอุตสาหกรรม มหาวิทยาลัยกาฬสินธุ์",
   year: "2569",
+  // repo สาธารณะของเว็บนี้ ใช้สร้างลิงก์เปิด notebook ใน Google Colab
+  githubRepo: "babankbro/EN-012-314-AI",
+  githubBranch: "main",
 };
 
 export const courseLabel = `${course.code} ${course.titleEn}`;
